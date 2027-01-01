@@ -1,2 +1,6 @@
-Flask>=3.0,<4.0
-pandas>=2.0,<3.0
+flask
+gunicorn
+numpy
+pandas
+scikit-learn
+joblib
