@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 """Northstar: a transparent Indian city housing benchmark calculator."""
 
 from pathlib import Path
@@ -208,4 +207,3 @@ def predict():
 
 if __name__ == "__main__":
     app.run(debug=True)
->>>>>>> ab114d0d7f127158b361db2a46111c9e7b554ff3
