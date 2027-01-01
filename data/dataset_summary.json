@@ -1,0 +1,84 @@
+{
+  "reporting_period": [
+    "Q3 2026"
+  ],
+  "markets": 8,
+  "average_city_price_inr_per_sqft": 8998.0,
+  "source": "PropTiger Real Insight: Residential, Q3 2026",
+  "source_url": "https://im.proptiger.com/pt-web/Insight_report_July_Sep_2026.pdf#page=9",
+  "rows": [
+    {
+      "location": "Ahmedabad",
+      "quarter": "Q3 2026",
+      "price_per_sqft_inr": 5300,
+      "previous_quarter": "Q2 2026",
+      "previous_price_per_sqft_inr": 5295,
+      "qoq_change_percent": 0.1,
+      "source": "PropTiger Real Insight Residential Q3 2026"
+    },
+    {
+      "location": "Bengaluru",
+      "quarter": "Q3 2026",
+      "price_per_sqft_inr": 9978,
+      "previous_quarter": "Q2 2026",
+      "previous_price_per_sqft_inr": 9931,
+      "qoq_change_percent": 0.5,
+      "source": "PropTiger Real Insight Residential Q3 2026"
+    },
+    {
+      "location": "Chennai",
+      "quarter": "Q3 2026",
+      "price_per_sqft_inr": 7590,
+      "previous_quarter": "Q2 2026",
+      "previous_price_per_sqft_inr": 7545,
+      "qoq_change_percent": 0.6,
+      "source": "PropTiger Real Insight Residential Q3 2026"
+    },
+    {
+      "location": "Delhi NCR",
+      "quarter": "Q3 2026",
+      "price_per_sqft_inr": 10317,
+      "previous_quarter": "Q2 2026",
+      "previous_price_per_sqft_inr": 9520,
+      "qoq_change_percent": 8.4,
+      "source": "PropTiger Real Insight Residential Q3 2026"
+    },
+    {
+      "location": "Hyderabad",
+      "quarter": "Q3 2026",
+      "price_per_sqft_inr": 8400,
+      "previous_quarter": "Q2 2026",
+      "previous_price_per_sqft_inr": 8355,
+      "qoq_change_percent": 0.5,
+      "source": "PropTiger Real Insight Residential Q3 2026"
+    },
+    {
+      "location": "Kolkata",
+      "quarter": "Q3 2026",
+      "price_per_sqft_inr": 6592,
+      "previous_quarter": "Q2 2026",
+      "previous_price_per_sqft_inr": 6533,
+      "qoq_change_percent": 0.9,
+      "source": "PropTiger Real Insight Residential Q3 2026"
+    },
+    {
+      "location": "Mumbai MMR",
+      "quarter": "Q3 2026",
+      "price_per_sqft_inr": 15607,
+      "previous_quarter": "Q2 2026",
+      "previous_price_per_sqft_inr": 15422,
+      "qoq_change_percent": 1.2,
+      "source": "PropTiger Real Insight Residential Q3 2026"
+    },
+    {
+      "location": "Pune",
+      "quarter": "Q3 2026",
+      "price_per_sqft_inr": 8200,
+      "previous_quarter": "Q2 2026",
+      "previous_price_per_sqft_inr": 8084,
+      "qoq_change_percent": 1.4,
+      "source": "PropTiger Real Insight Residential Q3 2026"
+    }
+  ],
+  "methodology": "Published city average sale price per sq ft; not property-level listings."
+}

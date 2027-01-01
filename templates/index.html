@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#132d27">
+    <meta name="description" content="Explore sourced residential property price benchmarks across eight Indian cities.">
+    <title>Northstar — India Property Benchmarks</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='property-form.css') }}">
+    <script defer src="{{ url_for('static', filename='app.js') }}"></script>
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="{{ url_for('home') }}" aria-label="Northstar home"><span class="brand-mark">N<span>•</span></span><span class="brand-name">northstar<span class="brand-sub">PROPERTY INTELLIGENCE</span></span></a>
+        <div class="top-meta"><span class="live-dot"></span><span>INDIA RESIDENTIAL</span><i></i><span>Q3 2026 DATA</span></div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-copy">
+                <div class="eyebrow"><span></span> MARKET INTELLIGENCE, MADE CLEAR</div>
+                <h1>Know the market.<br><em>Make your move.</em></h1>
+                <p>Explore real, reported residential prices across India’s leading cities. Start with the market, then make the estimate yours.</p>
+                <div class="hero-footnote"><b>✳</b> Benchmarks grounded in reported home sales.</div>
+            </div>
+            <div class="hero-art" aria-hidden="true"><div class="sun"></div><div class="art-grid"></div><div class="tower tower-back"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="tower tower-front"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="art-base"></div><div class="art-label">INDIA<br><b>MARKET ATLAS</b></div></div>
+        </section>
+
+        {% if error %}<div class="alert" role="alert">{{ error }}</div>{% endif %}
+
+        {% if markets %}
+        <section class="market-strip" aria-label="Market summary">
+            <div class="strip-label"><span class="eyebrow">THE BIG PICTURE</span><strong>One country.<br>Different markets.</strong></div>
+            <div class="strip-stat"><span>MARKETS TRACKED</span><strong>{{ markets|length }} <small>cities</small></strong></div>
+            <div class="strip-stat"><span>TOP 8 CITY AVERAGE</span><strong>₹10,321 <small>/ sq ft</small></strong></div>
+            <div class="strip-stat"><span>PERIOD</span><strong>Q3 <small>2026</small></strong></div>
+            <div class="strip-change"><span class="trend-arrow">↗</span><span><strong>+1.7%</strong><small> national QoQ</small></span></div>
+        </section>
+
+        <section class="section-heading"><div><span class="eyebrow">01 / YOUR PROPERTY</span><h2>Start with a city benchmark.</h2></div><span class="heading-side">A useful reference for your next conversation.</span></section>
+
+        <section class="calculator-grid">
+            <div class="calc-card">
+                <div class="card-head"><span class="card-icon">⌂</span><div><span class="micro-label">PROPERTY ESTIMATOR</span><h3>See what the market suggests.</h3></div><span class="step-number">01</span></div>
+                <p class="muted">Enter the same home details as before, then select the facilities you care about.</p>
+                <form method="post" action="{{ url_for('home') }}#estimate-result" id="estimate-form" data-submitted="{{ 'true' if result else 'false' }}">
+                    <div class="field"><label for="location">CITY / MARKET</label><div class="select-shell"><select id="location" name="location">{% for city in markets %}<option value="{{ city.location }}" data-price="{{ city.price_per_sqft_inr }}" data-change="{{ city.qoq_change_percent }}" data-previous="{{ city.previous_price_per_sqft_inr }}" {% if city.location == selected_location %}selected{% endif %}>{{ city.location }}</option>{% endfor %}</select><span>⌄</span></div></div>
+                    <div class="field"><label for="area_sqft">BUILT-UP AREA <small>SQ FT</small></label><div class="area-entry"><input id="area_sqft" name="area_sqft" type="number" min="200" max="20000" step="50" value="{{ area }}" required><span>sq ft</span></div></div>
+                    <div class="form-row">
+                        <div class="field"><label for="bedrooms">BEDROOMS</label><div class="select-shell"><select id="bedrooms" name="bedrooms">{% for n in range(1, 11) %}<option value="{{ n }}" {% if n == bedrooms %}selected{% endif %}>{{ n }} {{ 'bedroom' if n == 1 else 'bedrooms' }}</option>{% endfor %}</select><span>⌄</span></div></div>
+                        <div class="field"><label for="bathrooms">BATHROOMS</label><div class="select-shell"><select id="bathrooms" name="bathrooms">{% for n in range(1, 11) %}<option value="{{ n }}" {% if n == bathrooms %}selected{% endif %}>{{ n }} {{ 'bathroom' if n == 1 else 'bathrooms' }}</option>{% endfor %}</select><span>⌄</span></div></div>
+                    </div>
+                    <div class="field"><label for="floor">FLOOR</label><div class="select-shell"><select id="floor" name="floor"><option value="0" {% if floor == 0 %}selected{% endif %}>Ground floor</option>{% for n in range(1, 31) %}<option value="{{ n }}" {% if n == floor %}selected{% endif %}>Floor {{ n }}</option>{% endfor %}<option value="31" {% if floor > 30 %}selected{% endif %}>Floor 31+</option></select><span>⌄</span></div></div>
+                    {% if error %}<p class="field-error" role="alert">{{ error }}</p>{% endif %}
+                    <fieldset class="facility-fieldset"><legend>FACILITIES & AMENITIES</legend><p>Select all that apply to your property.</p><div class="facility-grid">{% for facility in facilities %}<label class="facility-option"><input type="checkbox" name="facilities" value="{{ facility }}" {% if facility in selected_facilities %}checked{% endif %}><span class="facility-check">✓</span><span>{{ facility }}</span></label>{% endfor %}</div></fieldset>
+                    <label class="range-label" for="area-slider"><span>ADJUST PROPERTY SIZE</span><output id="area-output">{{ area }} sq ft</output></label>
+                    <input id="area-slider" class="range-input" type="range" min="200" max="10000" step="50" value="{{ area if area|float <= 10000 else 10000 }}" aria-label="Adjust property size">
+                    <div class="range-ends"><span>200 sq ft</span><span>10,000 sq ft</span></div>
+                    <label class="range-label adjustment-label" for="adjustment"><span>YOUR CONDITION / AMENITY ADJUSTMENT</span><output id="adjustment-output">{{ '%+g'|format(adjustment) }}%</output></label>
+                    <input id="adjustment" name="adjustment" class="range-input adjustment-input" type="range" min="-30" max="30" step="1" value="{{ adjustment }}" aria-label="Adjust the reported city benchmark by your own percentage">
+                    <div class="range-ends"><span>−30%</span><span>0%</span><span>+30%</span></div>
+                    <p class="form-note adjustment-note">Optional: set your own premium or discount. Facilities are shown in your profile; their market impact isn’t published in the city benchmark.</p>
+                    <button class="submit-button" type="submit"><span>Estimate my property</span><span class="button-arrow">↗</span></button>
+                    <div class="estimate-result {% if result %}is-calculated{% endif %}" id="estimate-result" aria-live="polite"><div class="estimate-copy"><span class="micro-label">{% if result %}YOUR INDICATIVE PROPERTY VALUE{% else %}YOUR ESTIMATE WILL APPEAR HERE{% endif %}</span><strong id="estimate-value">{{ result.formatted_value if result else 'Choose your details, then estimate' }}</strong><span id="estimate-meta">{{ result.area_sqft|int if result else 'Based on your selected city, area and adjustment' }}{% if result %} sq ft · {{ result.location }}{% endif %}</span></div><div class="estimate-mark">{% if result %}✓{% else %}↗{% endif %}</div></div>
+                    <div class="rate-line"><span>ADJUSTED RATE</span><strong id="benchmark-rate">{{ format_inr(result.price_per_sqft if result else selected_market.price_per_sqft_inr) }} <small>/ sq ft</small></strong><span id="quarter-change" class="positive">{% if selected_market.qoq_change_percent > 0 %}+{% endif %}{{ selected_market.qoq_change_percent }}% city QoQ</span></div>
+                    <div class="profile-summary" id="profile-summary">{{ bedrooms }} bed · {{ bathrooms }} bath · Floor {{ floor }}{% if selected_facilities %} · {{ selected_facilities|join(', ') }}{% endif %}</div>
+                    <p class="form-note">Estimate = area × city average sale price, with your optional adjustment.</p>
+                </form>
+            </div>
+
+            <aside class="insight-card"><div class="insight-top"><span class="eyebrow">02 / MARKET SNAPSHOT</span><span class="data-badge"><i></i> REPORTED DATA</span></div><h3>Different cities.<br>Different price points.</h3><p>Average residential sale price per sq ft, Q3 2026.</p><div id="market-chart" class="market-chart" role="img" aria-label="City price comparison"></div><div class="chart-legend"><span><i class="legend-q2"></i> Q2 2026</span><span><i class="legend-q3"></i> Q3 2026</span></div><a class="data-link" href="https://im.proptiger.com/pt-web/Insight_report_July_Sep_2026.pdf#page=9" target="_blank" rel="noreferrer">View the source report <span>↗</span></a></aside>
+        </section>
+
+        <section class="section-heading city-heading"><div><span class="eyebrow">03 / CITY INDEX</span><h2>Eight markets, side by side.</h2></div><span class="heading-side">Select any city to use it in your estimate.</span></section>
+        <section class="city-grid" aria-label="City price index">{% for city in markets %}<button class="city-card {% if city.location == selected_location %}active{% endif %}" type="button" data-city="{{ city.location }}"><span class="city-top"><span class="city-pin">↗</span><span class="city-qoq {% if city.qoq_change_percent < 0 %}negative{% endif %}">{% if city.qoq_change_percent > 0 %}+{% endif %}{{ city.qoq_change_percent }}%</span></span><span class="city-name">{{ city.location }}</span><strong>{{ format_inr(city.price_per_sqft_inr) }}</strong><span class="city-unit">per sq ft <i>·</i> Q3 2026</span><span class="city-bar"><i style="--bar: {{ (city.price_per_sqft_inr / 15607 * 100)|round }}%"></i></span></button>{% endfor %}</section>
+
+        <section class="source-note"><span class="source-icon">i</span><p><strong>How to read these numbers</strong><br>These are city-level average residential sale prices reported by PropTiger for Q3 2026, not live listings or guaranteed sale prices. Locality, property type, age, floor, amenities and saleable-area definitions can change an individual home’s value substantially. The estimate multiplies reported city average by the area you enter and does not adjust for those property-specific factors.</p></section>
+        {% endif %}
+
+        <footer><a class="footer-brand" href="{{ url_for('home') }}">N<span>•</span> NORTHSTAR</a><span>MARKET DATA: JUL–SEP 2026</span><span>MADE FOR A BETTER INFORMED MOVE <b>✳</b></span></footer>
+    </main>
+    {% if markets %}<script id="market-data" type="application/json">{{ markets|tojson }}</script>{% endif %}
+</body>
+</html>
